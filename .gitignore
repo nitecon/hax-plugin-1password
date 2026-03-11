@@ -1,0 +1,11 @@
+# Binaries
+hax-plugin-1password
+*.exe
+
+# Build
+dist/
+
+# IDE
+.idea/
+.vscode/
+*.swp

@@ -1,0 +1,116 @@
+name: onepassword
+version: "0.1.0"
+description: "Secret provider using 1Password Connect API for team secret management"
+author: "Runtime Dynamics"
+license: "Apache-2.0"
+type: mcp
+entrypoint: hax-plugin-1password
+api_version: "1"
+min_hyperax_version: "1.0.0"
+integration: secret_provider
+
+variables:
+  - name: OP_CONNECT_HOST
+    type: string
+    required: true
+    secret: false
+    description: "1Password Connect server URL (e.g., http://localhost:8080)"
+  - name: OP_CONNECT_TOKEN
+    type: string
+    required: true
+    secret: true
+    description: "1Password Connect API bearer token"
+  - name: OP_VAULT_UUID
+    type: string
+    required: true
+    secret: false
+    description: "UUID of the 1Password vault to use"
+
+tools:
+  - name: get_secret
+    description: "Retrieve a secret value by key and scope"
+    parameters:
+      - name: key
+        type: string
+        required: true
+      - name: scope
+        type: string
+        required: true
+  - name: set_secret
+    description: "Create or update a secret value"
+    parameters:
+      - name: key
+        type: string
+        required: true
+      - name: value
+        type: string
+        required: true
+      - name: scope
+        type: string
+        required: true
+      - name: access_scope
+        type: string
+        required: false
+  - name: delete_secret
+    description: "Remove a secret by key and scope"
+    parameters:
+      - name: key
+        type: string
+        required: true
+      - name: scope
+        type: string
+        required: true
+  - name: list_secrets
+    description: "List all secret keys for a scope"
+    parameters:
+      - name: scope
+        type: string
+        required: true
+  - name: list_secret_entries
+    description: "List secret metadata (not values) for a scope"
+    parameters:
+      - name: scope
+        type: string
+        required: true
+  - name: get_access_scope
+    description: "Get the access scope for a secret"
+    parameters:
+      - name: key
+        type: string
+        required: true
+      - name: scope
+        type: string
+        required: true
+  - name: update_access_scope
+    description: "Update the access scope restriction on a secret"
+    parameters:
+      - name: key
+        type: string
+        required: true
+      - name: scope
+        type: string
+        required: true
+      - name: access_scope
+        type: string
+        required: true
+  - name: rotate_secret
+    description: "Replace a secret value atomically, returning the old value"
+    parameters:
+      - name: key
+        type: string
+        required: true
+      - name: new_value
+        type: string
+        required: true
+      - name: scope
+        type: string
+        required: true
+  - name: health_check
+    description: "Check if the 1Password Connect server is reachable"
+    parameters: []
+
+artifacts:
+  darwin/arm64: hax-plugin-1password-darwin-arm64.tar.gz
+  darwin/amd64: hax-plugin-1password-darwin-amd64.tar.gz
+  linux/amd64: hax-plugin-1password-linux-amd64.tar.gz
+  linux/arm64: hax-plugin-1password-linux-arm64.tar.gz
